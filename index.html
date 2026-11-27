@@ -244,10 +244,16 @@ if(canSpeak){try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){
 function speak(text,btn){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;if(voice)u.voice=voice;
   if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)}catch(e){}}
 /* Голос Артёма: audio/01.mp3 … 40.mp3 в порядке массива Q. Если файл не загрузился, читает голос браузера. */
-const CLIPS={};let cur=null;
-function clip(i){const k=String(i+1).padStart(2,'0');if(!CLIPS[k]){const a=new Audio('audio/'+k+'.mp3');a.preload='auto';CLIPS[k]=a}return CLIPS[k]}
-function say(i,btn){const text=plain(Q[i][2]);try{if(cur){cur.pause()}cur=clip(i);cur.currentTime=0;if(btn){btn.classList.add('on');cur.onended=()=>btn.classList.remove('on')}
-  const p=cur.play();if(p&&p.catch)p.catch(()=>{if(btn)btn.classList.remove('on');speak(text,btn)})}catch(e){speak(text,btn)}}
+/* Один общий плеер на все фразы: iPhone ограничивает число плееров, с 40 отдельными звук пропадал. */
+const player=new Audio();player.preload='auto';let cur=player;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const warmed={};
+function src(i){return 'audio/'+String(i+1).padStart(2,'0')+'.mp3'}
+function clip(i){const u=src(i);if(!warmed[u]){warmed[u]=1;try{fetch(u).catch(()=>{})}catch(e){}}}
+function say(i,btn){const text=plain(Q[i][2]);try{player.pause();const u=new URL(src(i),location.href).href;
+  if(player.src!==u){player.src=u}else{try{player.currentTime=0}catch(e){}}
+  if(btn){btn.classList.add('on');player.onended=()=>btn.classList.remove('on')}
+  const p=player.play();if(p&&p.catch)p.catch(()=>{if(btn)btn.classList.remove('on');speak(text,btn)})}catch(e){speak(text,btn)}}
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/></svg>';
 
 let st=load();
