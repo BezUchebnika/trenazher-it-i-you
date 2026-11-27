@@ -243,6 +243,11 @@ function pickVoice(){if(!canSpeak)return;const vs=speechSynthesis.getVoices();co
 if(canSpeak){try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
 function speak(text,btn){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;if(voice)u.voice=voice;
   if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)}catch(e){}}
+/* Голос Артёма: audio/01.mp3 … 40.mp3 в порядке массива Q. Если файл не загрузился, читает голос браузера. */
+const CLIPS={};let cur=null;
+function clip(i){const k=String(i+1).padStart(2,'0');if(!CLIPS[k]){const a=new Audio('audio/'+k+'.mp3');a.preload='auto';CLIPS[k]=a}return CLIPS[k]}
+function say(i,btn){const text=plain(Q[i][2]);try{if(cur){cur.pause()}cur=clip(i);cur.currentTime=0;if(btn){btn.classList.add('on');cur.onended=()=>btn.classList.remove('on')}
+  const p=cur.play();if(p&&p.catch)p.catch(()=>{if(btn)btn.classList.remove('on');speak(text,btn)})}catch(e){speak(text,btn)}}
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/></svg>';
 
 let st=load();
@@ -252,6 +257,7 @@ const box=document.getElementById('quiz');
 function render(){
   if(st.qi>=st.order.length) return result();
   const i=st.order[st.qi],q=Q[i],n=st.order.length;
+  try{clip(i)}catch(e){}
   box.innerHTML=`<div class="qtop"><span class="lbl">${st.qi+1} из ${n}</span><span class="lbl">Верно: ${st.score}</span></div>
     <div class="bar"><i style="width:${st.qi/n*100}%"></i></div>
     <span class="ask">Скажите вслух по-английски</span>
@@ -270,12 +276,12 @@ function render(){
       <span class="ask">Вы сказали так же?</span>
       <div class="self"><button class="btn blue" id="yes">Верно</button><button class="btn" id="no">Не совсем</button></div>
     </div>`;
-    const sq=slot.querySelector('#sq');sq.onclick=()=>speak(plain(q[2]),sq);
+    const sq=slot.querySelector('#sq');sq.onclick=()=>say(i,sq);
     slot.querySelector('#yes').onclick=()=>next(true);
     slot.querySelector('#no').onclick=()=>next(false);
   }
 }
-function speakCur(){const q=Q[st.order[st.qi]];speak(plain(q[2]),document.getElementById('sq'))}
+function speakCur(){say(st.order[st.qi],document.getElementById('sq'))}
 function next(ok){const i=st.order[st.qi];if(ok)st.score++;else st.misses.push(i);st.qi++;st.open=false;save();render();
   document.getElementById('train').scrollIntoView({block:'start'})}
 
