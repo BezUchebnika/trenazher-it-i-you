@@ -1,0 +1,300 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Тренажёр I'm bored</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Тренажёр BezUchebnika: фразы без героя. Холодно, скучно, поздно, нельзя курить: It, I или You.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800;900&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Layout: как прошлые тренажёры BezUchebnika. Шапка и схема на тёмном, одна карточка-флешкарта на светлом этаже, финал голубой. Единственная тёмная тема бренда. */
+:root{
+  --bg:#111111; --surface:#1A1B1E; --surface-2:#232529; --line:#34373D;
+  --fg:#F2F0EC; --muted:#9A978F; --accent:#85B7EB; --accent-ink:#111111;
+  --btn-bg:#85B7EB; --btn-fg:#111111;
+  --display:'Fira Sans Extra Condensed','Arial Narrow',Arial,sans-serif;
+  --body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#111111}
+.in{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.d{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:.005em}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.hl{color:var(--accent)}
+.brand{text-transform:none}
+button{font:inherit;border-radius:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.floor{background:var(--bg);color:var(--fg);padding-block:48px 64px;scroll-margin-top:60px}
+.floor .in{display:grid;gap:22px}
+.floor .in>*{min-width:0}
+.light{--bg:#ECE9E2;--surface:#FFFFFF;--surface-2:#E0DCD3;--line:#C9C4B8;--fg:#141414;--muted:#6A675F;--accent:#2F6EAD;--accent-ink:#FFFFFF;--btn-bg:#141414;--btn-fg:#F2F0EC;color-scheme:light}
+.fhead{display:grid;gap:8px}
+.fhead h2{font-size:clamp(44px,11vw,72px)}
+.fhead p{color:var(--muted);max-width:32em}
+
+/* шапка */
+.top{display:flex;justify-content:flex-end;padding-top:24px}
+.toplink{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;font-size:14px}
+.toplink:hover{color:var(--accent);border-color:var(--accent)}
+.hero{padding-block:28px 40px;display:grid;gap:20px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(56px,15vw,120px);font-weight:900}
+.hero h1 .l2{display:block;text-transform:none}
+.lead{font-size:19px;max-width:30em}
+.vid{display:grid;gap:10px;text-decoration:none;background:#ECE9E2;color:#141414;padding:20px 18px}
+.vid .lbl{color:#2F6EAD}
+.vid .vt{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,7.5vw,38px);line-height:1.05}
+.vid .vgo{justify-self:start;background:#111111;color:#85B7EB;font-weight:600;font-size:15px;padding:10px 16px;margin-top:4px}
+
+/* навигация */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#111111;border-bottom:1px solid #34373D}
+.nav .in{display:flex;gap:6px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;color:#F2F0EC;border:1.5px solid #34373D;height:40px;display:grid;place-items:center;padding:0 14px;text-transform:uppercase}
+.nav a:hover{border-color:#85B7EB;color:#85B7EB}
+
+/* схема: три локомотива */
+.q{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(34px,9vw,52px);line-height:1}
+.locos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.loco{background:var(--surface);padding:16px 14px 18px;display:grid;gap:8px;align-content:start;border-top:4px solid var(--accent);min-width:0}
+.loco b{font-family:var(--display);font-weight:900;font-size:clamp(40px,10vw,56px);line-height:.9;color:var(--accent);text-transform:uppercase}
+.loco .when{font-size:15px;font-weight:600}
+.loco ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.loco li{display:grid;gap:0}
+.loco li span{font-size:14px;color:var(--fg)}
+.loco li .en{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:20px;line-height:1.1;color:var(--fg)}
+.loco li .en i{font-style:normal;color:var(--accent)}
+.hero h1 .sl{color:#F2F0EC;font-weight:700;margin:0 .08em}
+.vid[aria-disabled="true"]{cursor:default}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair>div{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:2px;min-width:0}
+.pair span{font-size:15px;color:var(--fg)}
+.pair .en{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:24px;line-height:1.1;color:var(--fg)}
+.pair .en i{font-style:normal;color:var(--accent)}
+.cta .go{justify-self:start;display:inline-flex;background:#111111;color:#85B7EB;font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;text-decoration:none;padding:14px 24px}
+.cta .go:hover{color:#F2F0EC}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px}
+.facts span{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;display:flex;align-items:baseline;gap:6px}
+.facts b{font-size:32px;font-weight:900}
+@media (max-width:560px){.locos{grid-template-columns:1fr}.loco{grid-template-columns:auto 1fr;column-gap:14px}.loco b{grid-row:span 2}.loco ul{grid-column:1/-1}}
+
+/* тренажёр */
+.card{background:var(--surface);padding:22px 18px 24px;display:grid;gap:18px;min-height:360px;align-content:start}
+.card>*{min-width:0}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.bar{height:6px;background:var(--surface-2)}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.ctx{font-size:15px;color:var(--muted)}
+.ru{font-family:var(--display);font-weight:800;font-size:clamp(36px,9.5vw,54px);line-height:1.04;text-transform:uppercase}
+.ans{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.en-big{display:flex;gap:12px;align-items:flex-start}
+.en-big .t{flex:1;min-width:0;font-family:var(--display);font-weight:800;font-size:clamp(34px,9vw,50px);line-height:1.04;text-transform:uppercase}
+.en-big .t i{font-style:normal;color:var(--accent)}
+.alt{font-size:16px;color:var(--muted)}
+.alt b{color:var(--fg);font-weight:600}
+.note{background:var(--surface-2);padding:12px 14px;font-size:16px;line-height:1.5}
+.note b{font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-weight:600;font-size:17px;padding:13px 20px;cursor:pointer;border:1.5px solid var(--fg);background:transparent;color:var(--fg)}
+.btn.primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.btn.blue{background:#85B7EB;border-color:#85B7EB;color:#111111}
+.self{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.self .btn{padding:15px 10px}
+.ask{font-size:15px;color:var(--muted)}
+.say{width:44px;height:44px;flex:none;border:1.5px solid var(--line);background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0;margin-top:2px}
+.say:hover,.say.on{border-color:var(--accent);color:var(--accent)}
+.say svg{width:18px;height:18px}
+.score{font-family:var(--display);font-weight:900;font-size:clamp(64px,18vw,110px);line-height:.9}
+.score span{color:var(--accent)}
+.misses{display:grid;border-top:1px solid var(--line)}
+.misses div{display:grid;gap:1px;padding:10px 0;border-bottom:1px solid var(--line)}
+.misses b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:21px;line-height:1.1}
+.misses b i{font-style:normal;color:var(--accent)}
+.misses span{font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.ans{animation:rise .3s cubic-bezier(.2,.7,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+
+/* финал */
+.cta{background:#85B7EB;color:#111111;padding-block:52px 60px}
+.cta .in{display:grid;gap:14px}
+.cta h3{font-size:clamp(38px,10vw,56px)}
+.cta p{max-width:32em}
+.cta a{color:inherit;font-weight:600}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div id="app">
+  <div class="in">
+    <div class="top"><a class="toplink" href="https://t.me/BezUchebnika" target="_blank" rel="noopener">BezUchebnika ↗</a></div>
+    <header class="hero">
+      <h1 class="d">Тренажёр<span class="l2"><span class="hl">It</span><span class="sl">/</span><span class="hl">I</span><span class="sl">/</span><span class="hl">You</span></span></h1>
+      <p class="lead">Холодно, скучно, поздно, здесь нельзя курить. Видите русскую фразу, говорите её вслух по-английски, открываете ответ и честно проверяете себя.</p>
+      <a class="vid" data-video href="#" target="_blank" rel="noopener">
+        <span class="lbl">Сначала посмотрите видео <span style="color:#6A675F">· 9 минут</span></span>
+        <span class="vt">I'm bored или I'm boring?</span>
+        <span style="font-size:15px;line-height:1.5;color:#3A3833">Объясняю, почему по-английски нельзя просто сказать «холодно» или «скучно» и кто должен стоять в начале фразы: It, I или You.</span>
+        <span class="vgo">Смотреть на YouTube ↗</span>
+      </a>
+    </header>
+  </div>
+
+  <nav class="nav" aria-label="Разделы"><div class="in"><a href="#train">Тренажёр</a><a href="#rule">Схема</a></div></nav>
+
+  <section class="floor light" id="train">
+    <div class="in">
+      <div class="fhead"><h2 class="d">Тренажёр</h2><p><span id="cnt">40</span> фраз на каждый день вперемешку: погода, время, настроение, что можно и что нельзя. Прогресс сохраняется в этом браузере, можно закрыть и вернуться.</p></div>
+      <div class="card" id="quiz" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="floor" id="rule">
+    <div class="in">
+      <div class="fhead"><h2 class="d">Схема</h2><p>Английское предложение как поезд: без локомотива впереди он не едет. Перед фразой спросите себя:</p></div>
+      <div class="q"><span class="hl">Кто</span> поведёт поезд?</div>
+      <div class="locos">
+        <div class="loco"><b>It</b><span class="when">Погода, время, то, что вокруг вас. Пустой локомотив: он ничего не значит, но стоит впереди.</span>
+          <ul><li><span class="en"><i>It's</i> cold today</span><span>Сегодня холодно</span></li><li><span class="en"><i>It's</i> late</span><span>Уже поздно</span></li><li><span class="en"><i>It's</i> boring</span><span>Скучно (фильм, лекция)</span></li></ul></div>
+        <div class="loco"><b>I</b><span class="when">Вы сами и то, что вы чувствуете. В русском здесь обычно «мне».</span>
+          <ul><li><span class="en"><i>I'm</i> cold</span><span>Мне холодно</span></li><li><span class="en"><i>I'm</i> bored</span><span>Мне скучно</span></li><li><span class="en"><i>I</i> like it</span><span>Мне нравится</span></li></ul></div>
+        <div class="loco"><b>You</b><span class="when">Все и сразу: можно, нельзя, надо. You здесь значит «любой человек».</span>
+          <ul><li><span class="en"><i>You can't</i> smoke here</span><span>Здесь нельзя курить</span></li><li><span class="en"><i>You</i> never know</span><span>Никогда не знаешь</span></li></ul></div>
+      </div>
+      <div class="pair">
+        <div><span class="en">It's bor<i>ing</i></span><span>‑ing: то, что вокруг вас. Скучно.</span></div>
+        <div><span class="en">I'm bor<i>ed</i></span><span>‑ed: то, что внутри вас. Мне скучно.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="in">
+      <h3 class="d">Экспресс-диагностика</h3>
+      <p>It, I и You держатся на порядке слов, а это только одна тема из основы. Проверьте остальные: вставьте пропущенные слова в короткую историю о поездке и узнайте, какие темы у вас работают, какие шатаются, а где дыра.</p>
+      <div class="facts"><span><b>4</b> минуты</span><span><b>10</b> тем</span><span><b>20</b> фраз</span></div>
+      <a class="go" data-diag href="#" target="_blank" rel="noopener">Пройти диагностику ↗</a>
+    </div>
+  </section>
+</div>
+
+<script>
+/* Ссылка на видео: вставить, когда ролик выйдет. Пока пусто, блок скрыт. */
+const VIDEO='';
+
+/* [русская фраза, уточнение, ответ ([...] синим), можно и так, пояснение после ответа] */
+const Q=[
+ ['Сегодня холодно.','про погоду',"[It's] cold today.",'',"Частая ошибка: <b>Today cold.</b> Это поезд без локомотива, носитель поймёт его как обрывок фразы. Впереди нужен пустой It."],
+ ['Жарко.','про погоду',"[It's] hot.",'',''],
+ ['Идёт дождь.','',"[It's] raining.",'',"Кто идёт? Никто. Поэтому впереди It, а дождь превращается в действие: raining."],
+ ['Идёт снег.','',"[It's] snowing.",'',''],
+ ['Ветрено.','',"[It's] windy.",'',''],
+ ['На улице солнечно.','',"[It's] sunny outside.","It's sunny out.",''],
+ ['Темнеет.','',"[It's] getting dark.",'',"«Становится» по-английски getting. И впереди снова It."],
+ ['Холодает.','',"[It's] getting cold.","It's getting colder.",''],
+ ['Здесь душно.','в комнате',"[It's] stuffy in here.",'',"In here значит «здесь, внутри помещения»."],
+ ['Уже темно.','',"[It's] already dark.","It's dark already.",''],
+ ['Мне холодно.','всем нормально, а вы замёрзли',"[I'm] cold.",'',"<b>It's cold</b> это про погоду. <b>I'm cold</b> это про вас: может, всем нормально, а вы замёрзли. По-русски разница в одно слово, по-английски разные локомотивы."],
+ ['Я замёрз(ла).','',"[I'm] freezing.",'',"Freezing это усиленное cold. Так говорят, когда холодно совсем."],
+ ['Уже поздно.','',"[It's] late.","It's getting late.","Частая ошибка: <b>Already late.</b> Что поздно? Ничего. Но It всё равно стоит впереди."],
+ ['Ещё рано.','',"[It's] still early.","It's early.",''],
+ ['Пора идти.','',"[It's] time to go.",'',''],
+ ['Сейчас пять часов.','',"[It's] five o'clock.",'',"Не Now five hours. Время всегда ведёт It."],
+ ['Сколько времени?','',"What time [is it]?",'',"It никуда не исчезает, в вопросе он просто встаёт после is."],
+ ['Простите, я опоздал(а).','заходите на встречу',"Sorry, [I'm] late.",'',"По-русски прошедшее время, а по-английски I'm late: вы опаздываете прямо сейчас. И это про вас, поэтому I, а не It."],
+ ['Мне скучно.','',"[I'm] bored.",'',"Частая ошибка: <b>I'm boring.</b> Это значит «я скучный человек, зануда». Когда скучно вам, слово на ‑ed: bored."],
+ ['Это скучно.','про фильм',"[It's] boring.",'',"Что вокруг вас, то на ‑ing: boring. Что вы чувствуете внутри, то на ‑ed: bored."],
+ ['Интересно.','про лекцию',"[It's] interesting.",'',''],
+ ['Мне интересно искусство.','',"[I'm] interested in art.",'',"Частая ошибка: <b>I'm interesting in art.</b> Это про ваши чувства, значит, ‑ed: interested."],
+ ['Здорово!','',"[It's] great!","That's great!",''],
+ ['Мне нравится.','',"[I] like it.",'',"В русском «мне», но поезд всё равно ведёте вы: I like it. И не забудьте it в конце, что именно нравится."],
+ ['Мне страшно.','',"[I'm] scared.",'',''],
+ ['Это страшно.','про фильм ужасов',"[It's] scary.",'',"Scary это то, что пугает. Scared это вы, когда вам страшно."],
+ ['Мне грустно.','',"[I'm] sad.",'',''],
+ ['Я устал(а).','',"[I'm] tired.",'',''],
+ ['Мне неловко.','',"[I'm] embarrassed.",'',"Embarrassed это «мне неловко». Embarrassing это ситуация: It's embarrassing, неловко вышло."],
+ ['Мне нехорошо.','самочувствие',"[I don't] feel well.","I'm not feeling well.","Частая ошибка: <b>I feel myself bad.</b> Myself здесь не нужен."],
+ ['Мне всё равно.','',"[I don't] care.",'',"I don't care звучит резко: «мне без разницы, отстаньте». Если вас просто спрашивают, кино или кафе, мягче сказать I don't mind."],
+ ['Понятно.','собеседник объяснил',"[I] see.","Got it.","It's clear тоже можно, но в разговоре чаще говорят I see или Got it. Поезд тут снова вы."],
+ ['Интересно, придёт ли он.','размышляете вслух',"[I] wonder if he's coming.",'',"Когда «интересно» значит «хотел бы я знать», говорят I wonder. Очень полезная фраза."],
+ ['Здесь нельзя курить.','',"[You can't] smoke here.",'',"Кому нельзя? Всем сразу. Тогда поезд ведёт You. Здесь это не лично вы, а любой человек."],
+ ['Здесь нельзя парковаться.','',"[You can't] park here.",'',''],
+ ['Здесь нельзя фотографировать.','',"[You can't] take photos here.",'',''],
+ ['Тут можно сесть.','показываете свободное место',"[You can] sit here.",'',''],
+ ['Надо снять обувь.','у входа в дом',"[You have to] take your shoes off.",'',''],
+ ['Никогда не знаешь.','',"[You] never know.",'',''],
+ ['Можно войти?','стучите в дверь',"Can [I] come in?",'',"Здесь просите вы сами, поэтому I. You can ставят, когда правило для всех."]
+];
+
+const KEY='bz-it-i-you-v2';
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.order)&&s.order.every(i=>Q[i]))return s}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+const plain=s=>s.replace(/[\[\]]/g,'');
+const mark=s=>s.replace(/\[([^\]]+)\]/g,'<i>$1</i>');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* озвучка голосом браузера */
+const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voice=null;
+function pickVoice(){if(!canSpeak)return;const vs=speechSynthesis.getVoices();const pref=['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Alex','Aaron'];
+  voice=pref.map(n=>vs.find(v=>v.name.indexOf(n)===0)).find(Boolean)||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null}
+if(canSpeak){try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function speak(text,btn){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;if(voice)u.voice=voice;
+  if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)}catch(e){}}
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/></svg>';
+
+let st=load();
+function start(list){st={order:shuffle(list||Q.map((_,i)=>i)),qi:0,score:0,misses:[],open:false};save();render()}
+const box=document.getElementById('quiz');
+
+function render(){
+  if(st.qi>=st.order.length) return result();
+  const i=st.order[st.qi],q=Q[i],n=st.order.length;
+  box.innerHTML=`<div class="qtop"><span class="lbl">${st.qi+1} из ${n}</span><span class="lbl">Верно: ${st.score}</span></div>
+    <div class="bar"><i style="width:${st.qi/n*100}%"></i></div>
+    <span class="ask">Скажите вслух по-английски</span>
+    <div class="ru">${q[0]}</div>
+    ${q[1]?`<span class="ctx">${q[1]}</span>`:''}
+    <div id="slot"></div>`;
+  const slot=box.querySelector('#slot');
+  if(!st.open){
+    slot.innerHTML=`<button class="btn primary" id="show">Показать ответ</button>`;
+    const b=slot.querySelector('#show');b.onclick=()=>{st.open=true;save();render();speakCur()};
+  }else{
+    slot.innerHTML=`<div class="ans">
+      <div class="en-big"><span class="t">${mark(q[2])}</span><button class="say" id="sq" aria-label="Послушать">${ICON}</button></div>
+      ${q[3]?`<span class="alt">Можно и так: <b>${q[3]}</b></span>`:''}
+      ${q[4]?`<p class="note">${q[4]}</p>`:''}
+      <span class="ask">Вы сказали так же?</span>
+      <div class="self"><button class="btn blue" id="yes">Верно</button><button class="btn" id="no">Не совсем</button></div>
+    </div>`;
+    const sq=slot.querySelector('#sq');sq.onclick=()=>speak(plain(q[2]),sq);
+    slot.querySelector('#yes').onclick=()=>next(true);
+    slot.querySelector('#no').onclick=()=>next(false);
+  }
+}
+function speakCur(){const q=Q[st.order[st.qi]];speak(plain(q[2]),document.getElementById('sq'))}
+function next(ok){const i=st.order[st.qi];if(ok)st.score++;else st.misses.push(i);st.qi++;st.open=false;save();render();
+  document.getElementById('train').scrollIntoView({block:'start'})}
+
+function result(){
+  const n=st.order.length,s=st.score,m=st.misses;
+  box.innerHTML=`<span class="lbl">Результат</span>
+    <div class="score">${s}<span>/${n}</span></div>
+    <p>${s===n?'Все фразы с первого раза. Локомотив у вас на месте.':s>=n*.8?'Отличный результат. Повторите фразы, где было «не совсем».':'Повторите фразы ниже и пройдите их ещё раз. Через пару кругов они начнут выскакивать сами.'}</p>
+    ${m.length?`<div class="misses">${m.map(i=>`<div><b>${mark(Q[i][2])}</b><span>${Q[i][0]}</span></div>`).join('')}</div>`:''}
+    <div class="row">${m.length?'<button class="btn primary" id="rep">Повторить мои ошибки</button>':''}<button class="btn${m.length?'':' primary'}" id="again">Пройти заново</button></div>`;
+  const mm=m.slice();const r=box.querySelector('#rep');if(r)r.onclick=()=>start(mm);
+  box.querySelector('#again').onclick=()=>start();
+}
+
+/* Экспресс-диагностика */
+const DIAG='https://bezuchebnika.github.io/express-diagnostika/?utm_source=trenazher-bored';
+document.querySelectorAll('[data-video]').forEach(a=>{if(VIDEO){a.href=VIDEO}else{a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>e.preventDefault())}});
+document.querySelectorAll('[data-diag]').forEach(a=>{a.href=DIAG});
+if(st) render(); else start();
+</script>
+<script data-goatcounter="https://bezuchebnika.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
