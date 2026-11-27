@@ -267,7 +267,7 @@ function render(){
   const slot=box.querySelector('#slot');
   if(!st.open){
     slot.innerHTML=`<button class="btn primary" id="show">Показать ответ</button>`;
-    const b=slot.querySelector('#show');b.onclick=()=>{st.open=true;save();render();speakCur()};
+    const b=slot.querySelector('#show');b.onclick=()=>{st.open=true;save();render();toCard();speakCur()};
   }else{
     slot.innerHTML=`<div class="ans">
       <div class="en-big"><span class="t">${mark(q[2])}</span><button class="say" id="sq" aria-label="Послушать">${ICON}</button></div>
@@ -282,8 +282,10 @@ function render(){
   }
 }
 function speakCur(){say(st.order[st.qi],document.getElementById('sq'))}
+/* Карточка встаёт под липкое меню: описание над ней читается один раз, дальше видна только фраза и кнопки */
+function toCard(){try{const nav=document.querySelector(".nav");const off=(nav?nav.getBoundingClientRect().height:0)+8;const y=box.getBoundingClientRect().top+window.scrollY-off;const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:Math.max(0,y),behavior:rm?"auto":"smooth"})}catch(e){}}
 function next(ok){const i=st.order[st.qi];if(ok)st.score++;else st.misses.push(i);st.qi++;st.open=false;save();render();
-  document.getElementById('train').scrollIntoView({block:'start'})}
+  toCard()}
 
 function result(){
   const n=st.order.length,s=st.score,m=st.misses;
@@ -292,8 +294,8 @@ function result(){
     <p>${s===n?'Все фразы с первого раза. Локомотив у вас на месте.':s>=n*.8?'Отличный результат. Повторите фразы, где было «не совсем».':'Повторите фразы ниже и пройдите их ещё раз. Через пару кругов они начнут выскакивать сами.'}</p>
     ${m.length?`<div class="misses">${m.map(i=>`<div><b>${mark(Q[i][2])}</b><span>${Q[i][0]}</span></div>`).join('')}</div>`:''}
     <div class="row">${m.length?'<button class="btn primary" id="rep">Повторить мои ошибки</button>':''}<button class="btn${m.length?'':' primary'}" id="again">Пройти заново</button></div>`;
-  const mm=m.slice();const r=box.querySelector('#rep');if(r)r.onclick=()=>start(mm);
-  box.querySelector('#again').onclick=()=>start();
+  const mm=m.slice();const r=box.querySelector('#rep');if(r)r.onclick=()=>{start(mm);toCard()};
+  box.querySelector('#again').onclick=()=>{start();toCard()};
 }
 
 /* Экспресс-диагностика */
